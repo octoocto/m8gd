@@ -27,7 +27,7 @@ Button/styles/pressed = SubResource("StyleBoxEmpty_o323t")
 
 [node name="SettingOptions" type="PanelContainer" unique_id=1201523929]
 texture_filter = 1
-offset_right = 41.0
+offset_right = 33.0
 offset_bottom = 3.0
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -43,7 +43,7 @@ size_flags_vertical = 4
 [node name="LabelName" parent="HBoxContainer" unique_id=2122891130 instance=ExtResource("3_6ucju")]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(160, 0)
+custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer" unique_id=1053549842]

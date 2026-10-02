@@ -472,8 +472,16 @@ inline = true
 hint_text = "Save and load profiles"
 
 [node name="HSeparator4" type="HSeparator" parent="VBoxContainer/ScrollContainer/MarginContainer/TabContainer/MenuRoot/VBoxContainer" unique_id=393172675]
-visible = false
 layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LabelVersion" parent="VBoxContainer/ScrollContainer/MarginContainer/TabContainer/MenuRoot/VBoxContainer" unique_id=1940050839 instance=ExtResource("17_rsjqv")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "(version)"
+color_override = 1
+horizontal_alignment = 2
 
 [node name="MenuScene" parent="VBoxContainer/ScrollContainer/MarginContainer/TabContainer" unique_id=363400847 instance=ExtResource("3_0k4wn")]
 unique_name_in_owner = true

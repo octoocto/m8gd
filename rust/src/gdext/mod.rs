@@ -11,10 +11,18 @@ use m8::Color;
 
 const FONT_BITMAP_SIZE: (u8, u8) = (16, 8);
 
+pub const GIT_VERSION: &str = git_version::git_version!();
+
 struct LibM8Godot;
 
 #[gdextension]
-unsafe impl ExtensionLibrary for LibM8Godot {}
+unsafe impl ExtensionLibrary for LibM8Godot {
+    fn on_stage_init(stage: InitStage) {
+        if stage == InitStage::MainLoop {
+            godot_print!("loaded libm8 ({GIT_VERSION})");
+        }
+    }
+}
 
 impl GodotConvert for Color {
     type Via = GodotColor;

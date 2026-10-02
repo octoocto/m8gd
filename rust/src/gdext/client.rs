@@ -3,6 +3,7 @@ pub mod osc;
 use crate as m8;
 use crate::audio::CpalAudioHandler;
 use crate::audio::SdlAudioHandler;
+use crate::gdext::GIT_VERSION;
 
 use osc::OscBufferedTexture;
 use osc::OscDisplay;
@@ -423,6 +424,11 @@ impl GodotM8Client {
 
     #[signal]
     fn disconnected();
+
+    #[func]
+    fn get_version() -> GString {
+        GIT_VERSION.into()
+    }
 
     #[func]
     fn set_display_enabled(&mut self, enabled: bool) {

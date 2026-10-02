@@ -7,6 +7,7 @@ extends MenuBase
 @onready var display_rect: TextureRect = %DisplayRect
 
 @onready var label_current_scene: UILabel2 = %LabelCurrentScene
+@onready var label_version: UILabel = %LabelVersion
 
 @onready var menu_root: Control = %MenuRoot
 
@@ -65,6 +66,8 @@ func _on_menu_init() -> void:
 	# 	if tab.has_method("get_tab_title"):
 	# 		tab_container.set_tab_title(i, tab.get_tab_title())
 	display_rect.texture = main.m8c.get_display_texture()
+
+	self.label_version.text = GodotM8Client.get_version()
 
 	self._init_scene_loader()
 
