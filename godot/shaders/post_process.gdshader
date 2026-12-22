@@ -16,7 +16,7 @@ uniform float vignette_outer_radius: hint_range(0.0, 1.0, 0.01) = 1;
 uniform float vignette_dither_strength: hint_range(0.0, 0.1, 0.001) = 0.03;
 
 float rand(vec2 co) {
-    return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
+	return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
 }
 
 
@@ -44,7 +44,7 @@ void fragment() {
 	
 	if (vignette_strength> 0.) {
 		float noise_vignette = texture(noise_texture, uv).r - 0.5;
-    	float vig = vignette_fac(uv);
+		float vig = vignette_fac(uv);
 		col.rgb = mix(col.rgb, vec3(0), vignette_fac(uv));
 	}
 	

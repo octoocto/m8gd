@@ -20,7 +20,7 @@ theme_override_constants/separation = 0
 
 [node name="LabelLeft" type="Label" parent="HBoxContainer" unique_id=484123531]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 0)
+custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.564706, 0.690196, 0.721569, 1)
 

@@ -11,7 +11,7 @@ uniform sampler2D noise_texture: filter_nearest;
 uniform float noise_strength = 0.015;
 
 float rand(vec2 co) {
-    return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
+	return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
 }
 
 void fragment() {

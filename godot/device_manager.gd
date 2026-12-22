@@ -96,10 +96,10 @@ func connect_serial_device(port: String = "", force: bool = false) -> void:
 
 
 func disconnect_serial_device() -> void:
-	if not is_serial_device_connected() or not main.m8c.is_connected():
+	if not is_serial_device_connected() or not main.m8c.is_display_connected():
 		return
 
-	main.m8c.disconnect()
+	main.m8c.disconnect_display()
 	current_serial_device = ""
 
 	main.print_to_screen("disconnected serial device")

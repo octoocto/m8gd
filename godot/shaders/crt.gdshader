@@ -91,7 +91,7 @@ float border (vec2 uv){
 
 // Adds a vignette shadow to the edges of the image
 float vignette(vec2 uv){
-    float noise = clamp(random(uv).x * vignette_noise, 0.0, 1.0);
+	float noise = clamp(random(uv).x * vignette_noise, 0.0, 1.0);
 	uv *= 1.0 - uv.xy;
 	float vignette = uv.x * uv.y * 15.0;
 	return pow(vignette, (vignette_intensity + noise) * vignette_opacity);

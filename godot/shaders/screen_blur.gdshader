@@ -14,7 +14,7 @@ uniform float noise_strength = 0.015;
 uniform float noise_speed = 1.0;
 
 float rand(vec2 co) {
-    return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
+	return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
 }
 
 vec2 uv_rotate(vec2 uv, vec2 pivot, float rotation) {

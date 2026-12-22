@@ -43,7 +43,7 @@ size_flags_vertical = 0
 [node name="Label" parent="HBoxContainer" unique_id=955620690 instance=ExtResource("3_nk3kn")]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(160, 0)
+custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxEmpty_nk3kn")

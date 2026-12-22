@@ -49,7 +49,7 @@ layout_mode = 2
 [node name="LabelName" type="Label" parent="HBoxContainer/HBoxContainer" unique_id=1217492142]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(160, 0)
+custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 text = "t"
 

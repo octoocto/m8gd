@@ -14,4 +14,5 @@ void fragment() {
 	COLOR = textureLod(SCREEN_TEXTURE, SCREEN_UV, blur_amount);
 	
 	COLOR.rgb = mix(COLOR.rgb, panel_color, panel_opacity);
-}"
+}
+"

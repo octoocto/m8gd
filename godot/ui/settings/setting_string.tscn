@@ -20,7 +20,7 @@ layout_mode = 2
 [node name="LabelName" parent="HBoxContainer" unique_id=108681412 instance=ExtResource("3_jhdsb")]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(160, 0)
+custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="HBoxContainer" unique_id=1955144377]

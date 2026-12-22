@@ -28,7 +28,7 @@ anti_aliasing = false
 
 [node name="Overlays" type="PanelContainer" unique_id=554137022]
 texture_filter = 1
-offset_right = 244.0
+offset_right = 224.0
 offset_bottom = 27.0
 theme = ExtResource("1_mcmtq")
 theme_override_styles/panel = SubResource("StyleBoxFlat_1evne")

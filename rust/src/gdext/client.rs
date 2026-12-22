@@ -392,11 +392,11 @@ impl INode for GodotM8Client {
 
         if let Err(e) = self.poll() {
             godot_error!("{:?}", e);
-            self.disconnect();
+            self.disconnect_display();
             return;
         }
 
-        if !self.is_connected() || !self.is_display_enabled() {
+        if !self.is_display_connected() || !self.is_display_enabled() {
             return;
         }
 
@@ -595,13 +595,13 @@ impl GodotM8Client {
     }
 
     #[func]
-    fn is_connected(&mut self) -> bool {
+    fn is_display_connected(&mut self) -> bool {
         self.display().is_some_and(|backend| backend.is_connected())
     }
 
     #[func]
-    fn disconnect(&mut self) -> bool {
-        if !self.is_connected() {
+    fn disconnect_display(&mut self) -> bool {
+        if !self.is_display_connected() {
             return false;
         }
         self.display_handler = None;

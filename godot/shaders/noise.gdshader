@@ -7,7 +7,7 @@ uniform float noise_strength: hint_range(0.0, 0.1, 0.005) = 0.04;
 uniform float noise_speed: hint_range(0.0, 1.0, 0.01) = 1.0;
 
 float rand(vec2 co) {
-    return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
+	return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
 }
 
 void fragment() {

@@ -41,14 +41,14 @@ vec2 curve(vec2 uv) {
 	}
 	else {
 		// Barrel/pincushion warp in normalized space, with aspect-correct x
-	    uv -= 0.5;
-	    uv.x /= curvature_aspect;
-	    float warping = dot(uv, uv) * curvature_amount * 0.5;
-	    warping -= curvature_amount * 0.25 * 0.5;
-	    uv /= (1.0 - warping);
-	    uv.x *= curvature_aspect;
-	    uv += 0.5;
-	    return uv;
+		uv -= 0.5;
+		uv.x /= curvature_aspect;
+		float warping = dot(uv, uv) * curvature_amount * 0.5;
+		warping -= curvature_amount * 0.25 * 0.5;
+		uv /= (1.0 - warping);
+		uv.x *= curvature_aspect;
+		uv += 0.5;
+		return uv;
 	}
 }
 
@@ -57,19 +57,19 @@ vec2 zoom(vec2 uv) {
 }
 
 float vignette(vec2 uv){
-    uv *= 1.0 - uv.xy;
-    float vignette = uv.x * uv.y * vignette_intensity;
-    return min(1.0, pow(vignette, vignette_ramp * vignette_opacity));
+	uv *= 1.0 - uv.xy;
+	float vignette = uv.x * uv.y * vignette_intensity;
+	return min(1.0, pow(vignette, vignette_ramp * vignette_opacity));
 }
 
 // Adds a black border to hide stretched pixel created by the warp effect
 float border(vec2 uv){
-    float radius = min(curvature_amount, 0.02);
-    radius = max(min(min(abs(radius * 2.0), abs(1.0)), abs(1.0)), 1e-5);
-    vec2 abs_uv = abs(uv * 2.0 - 1.0) - vec2(1.0) + radius;
-    float dist = length(max(vec2(0.0), abs_uv)) / radius;
-    float square = smoothstep(0.98, 1.0, dist);
-    return clamp((1.0 - square), 0.0, 1.0);
+	float radius = min(curvature_amount, 0.02);
+	radius = max(min(min(abs(radius * 2.0), abs(1.0)), abs(1.0)), 1e-5);
+	vec2 abs_uv = abs(uv * 2.0 - 1.0) - vec2(1.0) + radius;
+	float dist = length(max(vec2(0.0), abs_uv)) / radius;
+	float square = smoothstep(0.98, 1.0, dist);
+	return clamp((1.0 - square), 0.0, 1.0);
 }
 
 vec2 mirror(vec2 uv) {
