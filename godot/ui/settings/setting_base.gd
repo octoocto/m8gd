@@ -60,13 +60,15 @@ var _value_read_fn: Callable
 
 
 func _ready() -> void:
-	super()
+	super._ready()
+	self.main = await Main.get_instance()
 
-	if is_instance_valid(self.main):
+	if not Engine.is_editor_hint():
 		self.config = self.main.config
+		assert(self.config != null, "config file not loaded")
 
-	assert(get("value") != null, "SettingBase subclass %s must have a 'value' property" % name)
-	self._default_value = get("value")
+	assert(self.get_value() != null, "SettingBase subclass %s must have a 'value' property" % name)
+	self._default_value = self.get_value()
 
 
 func get_value() -> Variant:
@@ -79,14 +81,14 @@ func set_value(value: Variant) -> void:
 
 func set_value_no_signal(value: Variant) -> void:
 	_value_changed_signal_enabled = false
-	set("value", value)
+	self.set_value(value)
 	_value_changed_signal_enabled = true
 
 
 func emit_value_changed() -> void:
 	emit_ui_changed()
 	if _value_changed_signal_enabled:
-		value_changed.emit(get("value"))
+		value_changed.emit(self.get_value())
 	# else:
 	# 	print("%s: value_changed signal suppressed" % name)
 
@@ -102,9 +104,9 @@ func reload(emit_value_changed_signal := true) -> void:
 		"This setting has not been initialized yet: %s" % name,
 	)
 	if emit_value_changed_signal:
-		set("value", _value_read_fn.call())
+		self.set_value(_value_read_fn.call())
 	else:
-		set_value_no_signal(_value_read_fn.call())
+		self.set_value_no_signal(_value_read_fn.call())
 	# print("%s: reinitializing value" % name)
 
 
@@ -146,7 +148,7 @@ func setting_connect(value_read_fn: Variant, value_changed_fn: Callable) -> void
 			return value_read_fn
 
 	value_changed.connect(value_changed_fn)
-	set("value", _value_read_fn.call())
+	self.set_value(_value_read_fn.call())
 
 	_is_initialized = true
 
@@ -219,9 +221,9 @@ func setting_connect_scene(property: String, value_changed_fn := Callable()) -> 
 		func() -> Variant:
 			var scene := main.current_scene
 			if property in scene:
-				return config.get_value_scene(scene, property, scene.get(property))
+				return config.get_value_from_scene(scene, property, scene.get(property))
 			else:
-				return config.get_value_scene(scene, property, get("value")),
+				return config.get_value_from_scene(scene, property, self.get_value()),
 		# on write
 		func(value: Variant) -> void:
 			var scene := main.current_scene
@@ -288,7 +290,7 @@ func setting_connect_camera(
 					default = (value_init_fn as Callable).call()
 				else:
 					default = main.get_scene_camera().get(property)
-				init_value = config.get_value_scene(scene, property, default)
+				init_value = config.get_value_from_scene(scene, property, default)
 			else:
 				init_value = null
 			return init_value,

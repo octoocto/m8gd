@@ -331,7 +331,7 @@ func get_global_value(key: String) -> Variant:
 ## Note that this function just sets the internal config variable and
 ## no actual loading is done.
 ##
-func set_scene(scene: M8Scene) -> void:
+func set_active_scene(scene: M8Scene) -> void:
 	assert(scene != null)
 	set_value(SECTION_PRESET, "scene", scene.scene_file_path)
 
@@ -340,7 +340,7 @@ func set_scene(scene: M8Scene) -> void:
 ## Get a scene property for the current preset and current scene.
 ## If this property doesn't exist, set it to the value from [default].
 ##
-func get_value_scene(scene: M8Scene, key: String, default: Variant) -> Variant:
+func get_value_from_scene(scene: M8Scene, key: String, default: Variant) -> Variant:
 	var section := "%s/%s" % [SECTION_SCENE, _validate_preset_key(scene.scene_file_path)]
 	return get_value(section, key, default)
 

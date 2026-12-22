@@ -125,8 +125,8 @@ func setting_connect_camera_2(property_x: String, property_y: String) -> void:
 				var default_x: Variant = camera.get(property_x)
 				var default_y: Variant = camera.get(property_y)
 				return Vector2(
-					main.config.get_value_scene(scene, property_x, default_x) as float,
-					main.config.get_value_scene(scene, property_y, default_y) as float,
+					main.config.get_value_from_scene(scene, property_x, default_x) as float,
+					main.config.get_value_from_scene(scene, property_y, default_y) as float,
 				)
 			else:
 				return null,

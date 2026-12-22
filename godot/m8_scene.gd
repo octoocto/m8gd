@@ -24,7 +24,7 @@ func reload() -> void:
 
 	var config := self.main.config
 	for prop_name in get_scene_property_names():
-		var prop_value: Variant = config.get_value_scene(self, prop_name, get(prop_name))
+		var prop_value: Variant = config.get_value_from_scene(self, prop_name, get(prop_name))
 		self.set(prop_name, prop_value)
 
 	Log.ln("reloading scene %s from config done" % self.scene_file_path)
@@ -143,7 +143,7 @@ func get_auto_display_integer_scale() -> int:
 
 
 func get_value(setting: String) -> Variant:
-	return main.config.get_value_scene(self, setting, get(setting))
+	return main.config.get_value_from_scene(self, setting, get(setting))
 
 
 func get_scene_property_list() -> Array[Dictionary]:

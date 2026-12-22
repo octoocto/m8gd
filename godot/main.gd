@@ -107,7 +107,8 @@ static func get_instance(high_priority := false) -> Main:
 			await Events.preinitialized
 		else:
 			await Events.initialized
-	assert(instance, "Main was not ready")
+
+	assert(is_instance_valid(instance), "Main was not ready")
 	return instance
 
 
@@ -313,7 +314,7 @@ func load_scene(scene_path: String) -> bool:
 
 			# initialize scene and config
 			# scene.init(self)
-			config.set_scene(scene)
+			config.set_active_scene(scene)
 			current_scene = scene
 
 			Events.scene_loaded.emit(p_scene_path, scene)
